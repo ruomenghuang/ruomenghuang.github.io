@@ -56,6 +56,7 @@ for(const j of openings){
  a.href=j.link;a.target='_blank';a.rel='noopener'
  addEl(listing,'span','',j.funding+(j.deadline?' · Apply by '+new Date(j.deadline+'T12:00Z').toLocaleDateString('en-GB',{dateStyle:'long',timeZone:'Europe/London'}):''))
 }
+const homeTitle=document.title
 const pages=[...document.querySelectorAll('.page')], nav=document.getElementById('nav'), menu=document.getElementById('menu');
 function render(){
   const key=location.hash.slice(1);
@@ -71,7 +72,7 @@ function render(){
   });
   nav.classList.remove('open');menu.setAttribute('aria-expanded','false');
   const heading=nav.querySelector('.active')?.textContent||{news:'News',cv:'Profile & CV'}[page.id];
-  document.title=page.id==='home'?'Ruomeng’s Research Group':heading+' | Dr Ruomeng Huang';
+  document.title=page.id==='home'?homeTitle:heading+' | Dr Ruomeng Huang';
   if(dest!==page){
     dest.focus({preventScroll:true});dest.scrollIntoView({block:dest.classList.contains('member')?'center':'start'});
   } else window.scrollTo(0,0);
